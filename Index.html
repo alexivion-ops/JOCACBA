@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jóvenes por el Clima Córdoba – Activismo juvenil por la justicia climática</title>
+  <meta name="description" content="Jóvenes por el Clima Córdoba: activismo juvenil, educación ambiental e incidencia política. Sumate, doná o proponé una alianza." />
+  <meta name="theme-color" content="#58C665" />
+
+  <!-- Tipografías (Manual JOCA CBA) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Libre+Baskerville:ital@1&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       Sistema visual JOCA CBA (según manual)
+       Paleta: #F2F2F2 #191919 #58C665 #FE5D40 #278ECC #FFAA00
+       No usar blanco/negro puros
+       Tipos: Alte Haas Grotesk (títulos), Libre Baskerville Italic (bajadas), Inter (texto)
+       ============================================ */
+    :root{
+      --c-bg:#F2F2F2;      /* fondo claro (no blanco) */
+      --c-ink:#191919;     /* texto (no negro puro) */
+      --c-green:#58C665;   /* primario */
+      --c-orange:#FE5D40;  /* acento 1 */
+      --c-blue:#278ECC;    /* acento 2 */
+      --c-yellow:#FFAA00;  /* acento 3 */
+      --c-panel:#FFFFFFEB; /* panel sobre bg (ligeramente translúcido) */
+      --radius:14px;
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+      --container:1140px;
+    }
+
+    /* Carga sugerida de Alte Haas Grotesk: auto-hospedar archivos .woff2 */
+    @font-face{
+      font-family:"Alte Haas Grotesk";
+      src:local("Alte Haas Grotesk");
+      font-display:swap;
+    }
+
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; background:
+        radial-gradient(600px 240px at 85% -5%, rgba(88,198,101,.18), transparent 60%),
+        radial-gradient(420px 200px at 5% 10%, rgba(39,142,204,.12), transparent 60%),
+        var(--c-bg);
+      color:var(--c-ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+      line-height:1.55;
+    }
+    .container{max-width:var(--container); margin:0 auto; padding:0 20px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:blur(8px); border-bottom:2px solid #19191918; background:#F2F2F2E6}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:68px}
+    .brand{display:flex; gap:12px; align-items:center; text-decoration:none; color:var(--c-ink)}
+    .brand-badge{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--c-green),var(--c-blue));display:grid;place-items:center;color:#0f2812;font-weight:800;box-shadow:var(--shadow)}
+    .brand-title{font-family:"Alte Haas Grotesk", Inter, Arial; font-weight:700; letter-spacing:.3px}
+    nav a{color:var(--c-ink); text-decoration:none; margin:0 10px; font-weight:600; opacity:.9}
+    nav a:hover{opacity:1}
+
+    /* Titulares / Bajadas */
+    h1,h2,h3{margin:0 0 10px}
+    .title{font-family:"Alte Haas Grotesk", Inter, Arial; text-transform:uppercase; letter-spacing:.6px}
+    .subtitle{font-family:"Libre Baskerville", Georgia, serif; font-style:italic; color:#191919CC}
+
+    /* Recuadros (énfasis de lectura) */
+    .recuadro{border-radius:12px; padding:14px 16px; background:#FFFFFF; border:2px solid #19191922}
+    .recuadro--green{background: #EFFFF2; border-color:#58C66555}
+    .recuadro--blue{background:#EEF6FF; border-color:#278ECC55}
+    .recuadro--orange{background:#FFF1EC; border-color:#FE5D4055}
+
+    /* Botones */
+    .btn{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; padding:12px 18px; border-radius:999px}
+    .btn-primary{background:var(--c-green); color:#0e2712}
+    .btn-primary:hover{filter:saturate(1.1) brightness(.98)}
+    .btn-ghost{border:2px solid #19191922; color:var(--c-ink); background:#FFFFFFAA}
+    .btn-ghost:hover{border-color:#19191944}
+
+    /* Hero */
+    .hero{padding:56px 0 36px}
+    .hero-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:26px; align-items:center}
+    .kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:12px}
+    .kpi{background:#FFFFFF; border:2px solid #19191918; border-radius:12px; padding:14px; text-align:center}
+    .kpi .num{font-family:"Alte Haas Grotesk"; font-size:26px; font-weight:800}
+    .kpi .label{color:#19191999; font-size:13px}
+
+    /* Secciones */
+    section{padding:44px 0}
+    .section-head{margin-bottom:14px}
+
+    /* Tarjetas */
+    .cards{display:grid; grid-template-columns: repeat(12,1fr); gap:18px}
+    .card{grid-column: span 4; background:#FFFFFF; border:2px solid #19191918; border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .card h3{font-family:"Alte Haas Grotesk"}
+    .badge{display:inline-block; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700}
+    .b-green{background:#E8F8EC; color:#0f4d21; border:2px solid #58C66566}
+    .b-blue{background:#EAF3FF; color:#11385a; border:2px solid #278ECC66}
+    .b-orange{background:#FFEAE3; color:#6d1f0f; border:2px solid #FE5D4066}
+    .b-yellow{background:#FFF5DB; color:#5a3b00; border:2px solid #FFAA0066}
+
+    /* Eventos */
+    .events{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .event{background:#FFFFFF; border:2px solid #19191918; border-radius:12px; padding:16px}
+    .event time{font-size:13px; color:#19191999}
+
+    /* Partners logos */
+    .logos{display:grid; grid-template-columns:repeat(6,1fr); gap:16px}
+    .logo{height:46px; border-radius:10px; background:#FFFFFF; border:2px solid #19191918; display:grid; place-items:center; color:#19191999; font-weight:600}
+
+    /* Contacto */
+    .contact{display:grid; grid-template-columns:1.4fr 1fr; gap:20px}
+    .panel{background:#FFFFFF; border:2px solid #19191918; border-radius:var(--radius); padding:20px}
+
+    /* Footer con logo en esquina inferior derecha */
+    footer{background:#191919; color:#F2F2F2; padding:28px 0 52px; position:relative}
+    .footer-grid{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap}
+    .footer-logo{position:absolute; right:16px; bottom:12px; width:68px; height:auto; opacity:.95}
+
+    /* Responsivo */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .kpis{grid-template-columns:repeat(2,1fr)}
+      .cards .card{grid-column: span 6}
+      .events{grid-template-columns:1fr}
+      .logos{grid-template-columns:repeat(3,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width: 540px){ .cards .card{grid-column: span 12} }
+
+    /* Skip link */
+    .skip{position:absolute; left:-9999px}
+    .skip:focus{position:static; background:#fff; color:#111; padding:8px 12px; border-radius:8px}
+
+    .to-top{position:fixed; right:16px; bottom:16px; display:none}
+    .to-top.show{display:inline-flex}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Inicio Jóvenes por el Clima Córdoba">
+        <span class="brand-badge" aria-hidden="true">JC</span>
+        <span class="brand-title">Jóvenes por el Clima Córdoba</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#alianzas">Alianzas</a>
+        <a href="#contacto">Contacto</a>
+        <a class="btn btn-primary" href="#sumate" aria-label="Sumate como voluntario">Sumate</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="title" style="font-size:clamp(28px,4vw,44px)">Activismo juvenil por la justicia climática</h1>
+        <p class="subtitle">En Córdoba, construimos comunidad, cultura e incidencia con más de <strong>+40</strong> integrantes locales y <strong>+270</strong> a nivel nacional.</p>
+        <div class="recuadro recuadro--green" style="margin:14px 0">
+          <strong>Objetivo</strong>: impulsar educación ambiental, incidencia política y acción territorial con enfoque de justicia climática.
+        </div>
+        <div class="recuadro recuadro--blue" style="margin:14px 0">
+          <strong>Líneas</strong>: Educación · Incidencia · Territorio · Cultura · Datos
+        </div>
+        <div class="recuadro recuadro--orange" style="margin:14px 0">
+          <strong>Sumate</strong>: Voluntariado, alianzas con organismos/empresas, financiamiento, talleres.
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+          <a class="btn btn-primary" href="https://forms.gle/REEMPLAZAR_SUMATE" target="_blank" rel="noopener" id="cta-sumate">✦ Quiero sumarme</a>
+          <a class="btn btn-ghost" href="https://mpago.la/REEMPLAZAR_DONAR" target="_blank" rel="noopener" id="cta-donar">Doná</a>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="num" data-kpi="vol">40+</div><div class="label">Integrantes Córdoba</div></div>
+          <div class="kpi"><div class="num" data-kpi="nac">270+</div><div class="label">Integrantes a nivel nacional</div></div>
+          <div class="kpi"><div class="num" data-kpi="esc">45</div><div class="label">Escuelas alcanzadas</div></div>
+          <div class="kpi"><div class="num" data-kpi="proj">12</div><div class="label">Proyectos activos</div></div>
+        </div>
+      </div>
+      <aside class="recuadro" aria-label="Resumen institucional">
+        <h2 class="title" style="font-size:18px">¿Quiénes somos?</h2>
+        <p style="margin:8px 0 0">Organización juvenil sin fines de lucro que promueve la justicia climática desde Córdoba. Trabajamos con escuelas, barrios, municipios, universidades, ONGs y empresas.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Qué hacemos -->
+  <section id="que-hacemos">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title" style="font-size:26px">Qué hacemos</h2>
+        <p class="subtitle">De la palabra a la acción: educación, incidencia, territorio y cultura.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><span class="badge b-blue">Educación</span><h3>Educación ambiental</h3><p>Talleres y materiales para escuelas y clubes con metodologías participativas y enfoque local.</p></article>
+        <article class="card"><span class="badge b-green">Incidencia</span><h3>Políticas públicas</h3><p>Mesas con municipios, propuestas técnicas y articulación interinstitucional.</p></article>
+        <article class="card"><span class="badge b-orange">Territorio</span><h3>Acción territorial</h3><p>Arbolado, cuencas, prevención de incendios y monitoreo ciudadano.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title" style="font-size:26px">Proyectos destacados</h2>
+        <p class="subtitle">Las iniciativas más grandes hoy: <strong>Líderes de Innovación Sostenible</strong> y <strong>Clima Sur</strong>.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="badge b-green">Formación</span>
+          <h3>Programa Líderes de Innovación Sostenible</h3>
+          <p>Formación nacional gratuita (15–18 años), encuentros semanales por 4 meses, replicado en CABA, La Plata, Tucumán, Neuquén y Córdoba. Enfoque en nuevas tecnologías y soluciones innovadoras a la crisis climática.</p>
+        </article>
+        <article class="card">
+          <span class="badge b-blue">Política</span>
+          <h3>Clima Sur – Laboratorio de política ambiental</h3>
+          <p>Comunidad que diseña políticas públicas ambientales con metodologías participativas, trabajando con legisladores y funcionarios para llevar ideas a normativa concreta.</p>
+        </article>
+        <article class="card">
+          <span class="badge b-yellow">Comunicación</span>
+          <h3>Cero al Carbono</h3>
+          <p>Serie multimedia sobre seis ecosistemas argentinos como sumideros de carbono (TikTok/IG/YouTube) + 30 talleres de educación ambiental en el país.</p>
+        </article>
+        <article class="card">
+          <span class="badge b-orange">Encuentro</span>
+          <h3>Encuentro de Juventudes Climáticas CBA 2024</h3>
+          <p>En la ULA (Municipio de Córdoba): paneles, talleres, reforestación y mural elegido por Instagram. Perspectiva juvenil con justicia social y equidad de género.</p>
+        </article>
+        <article class="card">
+          <span class="badge b-blue">Debate</span>
+          <h3>Foro Ambiental Juvenil</h3>
+          <p>Espacio de encuentro y discusión de problemáticas ambientales cordobesas para fortalecer el activismo juvenil.</p>
+        </article>
+        <article class="card">
+          <span class="badge b-yellow">Cultura</span>
+          <h3>Jam de Arte y Sonido – UNC</h3>
+          <p>Poesía, dibujo y música en vivo. Reactivación de espacios universitarios como lugar de creación, comunidad y cultura con sensibilidad ambiental.</p>
+        </article>
+        <article class="card">
+          <span class="badge b-green">Participación</span>
+          <h3>Earth 4 All – Evento Juventudes</h3>
+          <p>Proceso participativo previo a COP29: desafíos para Argentina, líneas de acción y vías de involucramiento juvenil (aliados: JOCA, Alimentaris, LCP, UBA, Fundación Bariloche, etc.).</p>
+        </article>
+        <article class="card">
+          <span class="badge b-blue">Incidencia</span>
+          <h3>Plataforma Electoral Ambiental Córdoba</h3>
+          <p>Diagnóstico y propuestas para instalar una agenda ambiental juvenil en la provincia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eventos -->
+  <section id="eventos">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title" style="font-size:26px">Próximos eventos</h2>
+        <p class="subtitle">Podés seguir la agenda completa en nuestro calendario.</p>
+      </div>
+      <div class="events">
+        <article class="event"><time datetime="2025-09-20">20 Sep, 17:00</time><h3 style="margin:6px 0 8px">Jam de Arte y Sonido – UNC</h3><p style="margin:0">Poesía, dibujo y música en vivo. <a href="#sumate">Sumate</a></p></article>
+        <article class="event"><time datetime="2025-10-05">5 Oct, 10:00</time><h3 style="margin:6px 0 8px">Jornada de cuenca – Barrio X</h3><p style="margin:0">Monitoreo ciudadano y limpieza comunitaria.</p></article>
+        <article class="event"><time datetime="2025-10-25">25 Oct, 09:00</time><h3 style="margin:6px 0 8px">Encuentro de Juventudes Climáticas</h3><p style="margin:0">ULA – talleres y reforestación. <a href="#sumate">Inscripción</a></p></article>
+      </div>
+      <!-- Reemplazar por Google Calendar si se desea:
+      <iframe src="https://calendar.google.com/calendar/embed?src=TU_CALENDAR_ID&ctz=America/Argentina/Cordoba" style="border:0" width="100%" height="600" frameborder="0" scrolling="no"></iframe>
+      -->
+    </div>
+  </section>
+
+  <!-- Alianzas -->
+  <section id="alianzas">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="title" style="font-size:26px">Alianzas & patrocinio</h2>
+        <p class="subtitle">Con municipios, universidades, ONGs y empresas para escalar impacto.</p>
+      </div>
+      <div class="logos" aria-label="Logos de aliados (placeholder)">
+        <div class="logo">Municipio</div><div class="logo">Universidad</div><div class="logo">ONG</div><div class="logo">Empresa</div><div class="logo">Fundación</div><div class="logo">Cooperativa</div>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h3 class="title" style="font-size:18px">Proponé una alianza</h3>
+        <p>Co-creemos proyectos: voluntariado corporativo, talleres, financiamiento, mentorías técnicas.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn btn-primary" href="mailto:contacto@jocacordoba.org.ar?subject=Propuesta%20de%20alianza%20JOCA%20Córdoba">Escribir correo</a>
+          <a class="btn btn-ghost" href="/docs/JOCA-CBA-OnePager.pdf" target="_blank" rel="noopener">Descargar one-pager</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <div class="container contact">
+      <div class="panel">
+        <h2 class="title" id="sumate" style="font-size:22px">Sumate / Doná</h2>
+        <p class="subtitle">Tu participación sostiene la organización y multiplica el impacto.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn btn-primary" href="https://forms.gle/REEMPLAZAR_SUMATE" target="_blank" rel="noopener">Quiero ser voluntario/a</a>
+          <a class="btn btn-ghost" href="https://mpago.la/REEMPLAZAR_DONAR" target="_blank" rel="noopener">Aportar ahora</a>
+        </div>
+        <div class="recuadro recuadro--blue" style="margin-top:12px"><strong>Transferencia</strong>: solicitá datos por correo o WhatsApp.</div>
+      </div>
+      <div class="panel">
+        <h2 class="title" style="font-size:22px">Contacto</h2>
+        <p class="subtitle">Consultas generales, talleres, prensa y alianzas.</p>
+        <ul style="margin:0; padding-left:18px">
+          <li>Correo: <a href="mailto:contacto@jocacordoba.org.ar">contacto@jocacordoba.org.ar</a></li>
+          <li>Instagram: <a href="https://instagram.com/jovenesporclimacba" target="_blank" rel="noopener">@jovenesporclimacba</a></li>
+          <li>WhatsApp: <a href="https://wa.me/5493510000000" target="_blank" rel="noopener">+54 9 351 XXX XXXX</a></li>
+          <li>Dirección: Córdoba, Argentina</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <small>© <span id="year"></span> Jóvenes por el Clima Córdoba. Organización juvenil sin fines de lucro.</small>
+      <div style="display:flex; gap:12px; flex-wrap:wrap">
+        <a href="https://instagram.com/jovenesporclimacba" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://twitter.com/REEMPLAZAR" target="_blank" rel="noopener">X/Twitter</a>
+        <a href="https://tiktok.com/@REEMPLAZAR" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://youtube.com/@REEMPLAZAR" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://facebook.com/REEMPLAZAR" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <img class="footer-logo" src="/assets/logo-joca-cba.png" alt="Logo JOCA CBA" />
+    </div>
+  </footer>
+
+  <a href="#inicio" class="btn btn-primary to-top" aria-label="Volver arriba" id="toTop">↑</a>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Botón back-to-top
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => { if (window.scrollY > 600) toTop.classList.add('show'); else toTop.classList.remove('show'); };
+    window.addEventListener('scroll', onScroll);
+
+    // Preservar UTM en CTAs
+    const preserveParams = (selector) => {
+      const params = window.location.search; if (!params) return;
+      document.querySelectorAll(selector).forEach(a => { try { const url = new URL(a.href, window.location.origin); if (!url.search) { url.search = params; a.href = url.toString(); } } catch(e){} });
+    };
+    preserveParams('a[id^="cta-"]');
+  </script>
+</body>
+</html>
